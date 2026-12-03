@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Iniciar sesión')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+            <div th:if="${param.error}" class="alert alert-danger">
+                Correo o contraseña incorrectos, o la cuenta está desactivada.
+            </div>
+            <div th:if="${param.salir}" class="alert alert-info">
+                Cerró sesión correctamente.
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3 text-center"><i class="bi bi-person-lock"></i> Iniciar sesión</h1>
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo</label>
+                            <input type="email" id="email" name="email" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0 small">
+                        ¿No tiene cuenta? <a th:href="@{/registro}">Regístrese aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

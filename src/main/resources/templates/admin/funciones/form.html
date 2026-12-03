@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Función')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <h1 class="h3 mb-3" th:text="${funcion.id == null} ? 'Nueva función' : 'Editar función'">Función</h1>
+
+    <div class="card shadow-sm col-lg-8">
+        <div class="card-body">
+            <form th:action="@{/admin/funciones/guardar}" th:object="${funcion}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label for="pelicula" class="form-label">Película</label>
+                        <select id="pelicula" th:field="*{pelicula.id}" class="form-select"
+                                th:classappend="${#fields.hasErrors('pelicula')} ? 'is-invalid'">
+                            <option value="">Seleccione...</option>
+                            <option th:each="p : ${peliculas}" th:value="${p.id}"
+                                    th:text="${p.activa} ? ${p.titulo} : |${p.titulo} (inactiva)|">Película</option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{pelicula}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="sala" class="form-label">Sala</label>
+                        <input type="text" id="sala" th:field="*{sala}" class="form-control" placeholder="Ej.: Sala 1"
+                               th:classappend="${#fields.hasErrors('sala')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{sala}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="fechaHora" class="form-label">Fecha y hora</label>
+                        <input type="datetime-local" id="fechaHora" th:field="*{fechaHora}" class="form-control"
+                               th:classappend="${#fields.hasErrors('fechaHora')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{fechaHora}"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="precio" class="form-label">Precio (₡)</label>
+                        <input type="number" id="precio" step="0.01" min="0" th:field="*{precio}" class="form-control"
+                               th:classappend="${#fields.hasErrors('precio')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{precio}"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="capacidad" class="form-label">Capacidad</label>
+                        <input type="number" id="capacidad" min="1" th:field="*{capacidad}" class="form-control"
+                               th:classappend="${#fields.hasErrors('capacidad')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{capacidad}"></div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input type="checkbox" id="activa" th:field="*{activa}" class="form-check-input">
+                            <label for="activa" class="form-check-label">Función activa</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                    <a th:href="@{/admin/funciones}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

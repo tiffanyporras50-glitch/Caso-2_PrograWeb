@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Cartelera')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <h1 class="h3 mb-3"><i class="bi bi-ticket-perforated"></i> Cartelera</h1>
+
+    <!-- Filtros -->
+    <form th:action="@{/cartelera}" method="get" class="card card-body shadow-sm mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-sm-6 col-lg-2">
+                <label for="desde" class="form-label">Desde</label>
+                <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}">
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="hasta" class="form-label">Hasta</label>
+                <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="genero" class="form-label">Género</label>
+                <select id="genero" name="genero" class="form-select">
+                    <option value="">Todos</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"
+                            th:selected="${g == genero}">Género</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="titulo" class="form-label">Título</label>
+                <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ej.: bosque"
+                       th:value="${titulo}">
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-funnel"></i> Filtrar</button>
+                <a th:href="@{/cartelera}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <div th:if="${#lists.isEmpty(funciones)}" class="alert alert-info">
+        No hay funciones que coincidan con la búsqueda.
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4" th:each="f : ${funciones}">
+            <div class="card h-100 tarjeta-funcion shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge text-bg-secondary" th:text="${f.pelicula.genero}">Género</span>
+                        <span class="small text-muted" th:text="|${f.pelicula.duracionMin} min|">90 min</span>
+                    </div>
+                    <h2 class="h5 card-title" th:text="${f.pelicula.titulo}">Título</h2>
+                    <p class="card-text small text-muted" th:text="${f.pelicula.sinopsis}">Sinopsis</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><i class="bi bi-calendar3"></i>
+                            <span th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</span></li>
+                        <li><i class="bi bi-geo-alt"></i> <span th:text="${f.sala}">Sala</span></li>
+                        <li><i class="bi bi-cash"></i>
+                            ₡<span th:text="${#numbers.formatDecimal(f.precio, 1, 'POINT', 2, 'COMMA')}">0</span></li>
+                        <li>
+                            <i class="bi bi-people"></i>
+                            <span th:if="${disponibles[f.id] > 0}" th:text="|${disponibles[f.id]} entradas disponibles|">disponibles</span>
+                            <span th:unless="${disponibles[f.id] > 0}" class="text-danger fw-semibold">Agotada</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a class="btn btn-primary btn-sm" th:href="@{/cartelera/funciones/{id}(id=${f.id})}">
+                        Ver y reservar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

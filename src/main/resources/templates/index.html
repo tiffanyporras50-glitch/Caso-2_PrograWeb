@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Inicio')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <section class="hero p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <h1 class="display-6 fw-bold">Bienvenido a <span class="texto-dorado">Cine Luciérnaga</span></h1>
+                <p class="lead">Consulte la cartelera, elija su función y reserve sus entradas en pocos pasos.</p>
+                <a class="btn btn-warning btn-lg" th:href="@{/cartelera}"><i class="bi bi-ticket-perforated"></i> Ver cartelera</a>
+            </div>
+            <div class="col-lg-7">
+                <h2 class="h5 mb-2">Tráiler destacado</h2>
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+                            title="Tráiler destacado"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="h4 mb-3">Próximas funciones</h2>
+        <div th:if="${#lists.isEmpty(proximas)}" class="alert alert-info">
+            Por ahora no hay funciones programadas.
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4" th:each="f : ${proximas}">
+                <div class="card h-100 tarjeta-funcion">
+                    <div class="card-body">
+                        <span class="badge text-bg-secondary mb-2" th:text="${f.pelicula.genero}">Género</span>
+                        <h3 class="h5 card-title" th:text="${f.pelicula.titulo}">Título</h3>
+                        <p class="card-text mb-1"><i class="bi bi-calendar3"></i>
+                            <span th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</span></p>
+                        <p class="card-text"><i class="bi bi-geo-alt"></i> <span th:text="${f.sala}">Sala</span></p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a class="btn btn-outline-primary btn-sm" th:href="@{/cartelera/funciones/{id}(id=${f.id})}">Ver detalle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Contacto')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <h1 class="h3">Contáctenos</h1>
+            <p class="text-muted">¿Tiene dudas sobre una función o una reserva? Escríbanos.</p>
+            <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-geo-alt"></i> San José, Costa Rica</li>
+                <li class="mb-2"><i class="bi bi-telephone"></i> 2222-0000</li>
+                <li class="mb-2"><i class="bi bi-envelope"></i> contacto@cine.example</li>
+            </ul>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form th:action="@{/contacto}" th:object="${contactoForm}" method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo</label>
+                                <input type="email" id="email" th:field="*{email}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{email}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <input type="text" id="asunto" th:field="*{asunto}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('asunto')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{asunto}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea id="mensaje" rows="5" th:field="*{mensaje}" class="form-control"
+                                          th:classappend="${#fields.hasErrors('mensaje')} ? 'is-invalid'"></textarea>
+                                <div class="invalid-feedback" th:errors="*{mensaje}"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-send"></i> Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

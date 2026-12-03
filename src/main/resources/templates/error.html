@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Aviso')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <i class="bi bi-exclamation-octagon display-3 text-danger"></i>
+
+            <h1 class="h3 mt-3" th:if="${mensaje != null}">No fue posible completar la operación</h1>
+            <h1 class="h3 mt-3" th:if="${mensaje == null and status == 403}">Acceso denegado</h1>
+            <h1 class="h3 mt-3" th:if="${mensaje == null and status == 404}">Página no encontrada</h1>
+            <h1 class="h3 mt-3" th:if="${mensaje == null and status != 403 and status != 404}">Ocurrió un error</h1>
+
+            <p class="lead" th:if="${mensaje != null}" th:text="${mensaje}">Detalle</p>
+            <p class="lead" th:if="${mensaje == null and status == 403}">No tiene permisos para ver esta página.</p>
+            <p class="lead" th:if="${mensaje == null and status == 404}">La dirección solicitada no existe.</p>
+            <p class="lead" th:if="${mensaje == null and status != 403 and status != 404}">Intente de nuevo más tarde.</p>
+
+            <a class="btn btn-primary mt-2" th:href="@{/}"><i class="bi bi-house"></i> Volver al inicio</a>
+            <a class="btn btn-outline-secondary mt-2" th:href="@{/cartelera}">Ir a la cartelera</a>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

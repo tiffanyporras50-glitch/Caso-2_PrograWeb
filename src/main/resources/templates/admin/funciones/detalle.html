@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Detalle de función')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <a th:href="@{/admin/funciones}" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left"></i> Volver a funciones</a>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h1 class="h4" th:text="${funcion.pelicula.titulo}">Película</h1>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Sala</dt>
+                        <dd class="col-sm-7" th:text="${funcion.sala}">Sala</dd>
+                        <dt class="col-sm-5">Fecha y hora</dt>
+                        <dd class="col-sm-7" th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</dd>
+                        <dt class="col-sm-5">Precio</dt>
+                        <dd class="col-sm-7">₡<span th:text="${#numbers.formatDecimal(funcion.precio, 1, 'POINT', 2, 'COMMA')}">0</span></dd>
+                        <dt class="col-sm-5">Capacidad</dt>
+                        <dd class="col-sm-7" th:text="${funcion.capacidad}">40</dd>
+                        <dt class="col-sm-5">Confirmadas</dt>
+                        <dd class="col-sm-7" th:text="${confirmadas}">0</dd>
+                        <dt class="col-sm-5">Disponibles</dt>
+                        <dd class="col-sm-7" th:text="${disponibles}">0</dd>
+                        <dt class="col-sm-5">Estado</dt>
+                        <dd class="col-sm-7">
+                            <span th:if="${funcion.activa}" class="badge text-bg-success">Activa</span>
+                            <span th:unless="${funcion.activa}" class="badge text-bg-secondary">Inactiva</span>
+                        </dd>
+                    </dl>
+                    <a class="btn btn-outline-secondary mt-3" th:href="@{/admin/funciones/{id}/editar(id=${funcion.id})}">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <h2 class="h5">Historial de reservas</h2>
+            <div th:if="${#lists.isEmpty(reservas)}" class="alert alert-info">Esta función no tiene reservas.</div>
+            <div class="table-responsive" th:unless="${#lists.isEmpty(reservas)}">
+                <table class="table table-sm align-middle bg-white shadow-sm">
+                    <thead class="table-light">
+                    <tr><th>#</th><th>Cliente</th><th>Entradas</th><th>Estado</th><th>Fecha</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${reservas}">
+                        <td th:text="${r.id}">1</td>
+                        <td th:text="${r.usuario.email}">correo</td>
+                        <td th:text="${r.cantidad}">1</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${r.estado == 'CONFIRMADA'} ? 'text-bg-success' : 'text-bg-secondary'"
+                                  th:text="${r.estado}">Estado</span>
+                        </td>
+                        <td th:text="${#temporals.format(r.fechaCreacion, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

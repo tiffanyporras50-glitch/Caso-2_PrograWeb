@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: head('Película')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <h1 class="h3 mb-3" th:text="${pelicula.id == null} ? 'Nueva película' : 'Editar película'">Película</h1>
+
+    <div class="card shadow-sm col-lg-8">
+        <div class="card-body">
+            <form th:action="@{/admin/peliculas/guardar}" th:object="${pelicula}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" id="titulo" th:field="*{titulo}" class="form-control"
+                               th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{titulo}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="duracionMin" class="form-label">Duración (minutos)</label>
+                        <input type="number" id="duracionMin" min="1" th:field="*{duracionMin}" class="form-control"
+                               th:classappend="${#fields.hasErrors('duracionMin')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{duracionMin}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="genero" class="form-label">Género</label>
+                        <input type="text" id="genero" th:field="*{genero}" class="form-control" placeholder="Ej.: Comedia"
+                               th:classappend="${#fields.hasErrors('genero')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{genero}"></div>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check form-switch mb-2">
+                            <input type="checkbox" id="activa" th:field="*{activa}" class="form-check-input">
+                            <label for="activa" class="form-check-label">Película activa</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="sinopsis" class="form-label">Sinopsis</label>
+                        <textarea id="sinopsis" rows="4" th:field="*{sinopsis}" class="form-control"
+                                  th:classappend="${#fields.hasErrors('sinopsis')} ? 'is-invalid'"></textarea>
+                        <div class="invalid-feedback" th:errors="*{sinopsis}"></div>
+                    </div>
+                </div>
+                <div class="mt-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                    <a th:href="@{/admin/peliculas}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>

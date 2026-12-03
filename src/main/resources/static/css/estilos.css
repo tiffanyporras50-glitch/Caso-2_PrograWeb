@@ -1,0 +1,39 @@
+:root {
+    --cine-oscuro: #1b1f3b;
+    --cine-dorado: #f5c542;
+}
+
+body {
+    background-color: #f6f7fb;
+}
+
+.bg-cine {
+    background-color: var(--cine-oscuro);
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--cine-oscuro), #3b2f63);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+.texto-dorado {
+    color: var(--cine-dorado);
+}
+
+.tarjeta-funcion {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tarjeta-funcion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12);
+}
+
+.ratio iframe {
+    border-radius: .75rem;
+}
+
+.tarjeta-panel i {
+    font-size: 2.2rem;
+}

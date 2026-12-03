@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/plantilla :: head('Función')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/plantilla :: mensajes}"></div>
+
+    <a th:href="@{/cartelera}" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left"></i> Volver a la cartelera</a>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <span class="badge text-bg-secondary" th:text="${funcion.pelicula.genero}">Género</span>
+                    <h1 class="h3 mt-2" th:text="${funcion.pelicula.titulo}">Título</h1>
+                    <p th:text="${funcion.pelicula.sinopsis}">Sinopsis</p>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Duración</dt>
+                        <dd class="col-sm-8" th:text="|${funcion.pelicula.duracionMin} minutos|">90</dd>
+                        <dt class="col-sm-4">Fecha y hora</dt>
+                        <dd class="col-sm-8" th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</dd>
+                        <dt class="col-sm-4">Sala</dt>
+                        <dd class="col-sm-8" th:text="${funcion.sala}">Sala</dd>
+                        <dt class="col-sm-4">Precio por entrada</dt>
+                        <dd class="col-sm-8">₡<span th:text="${#numbers.formatDecimal(funcion.precio, 1, 'POINT', 2, 'COMMA')}">0</span></dd>
+                        <dt class="col-sm-4">Disponibles</dt>
+                        <dd class="col-sm-8" th:text="|${disponibles} de ${funcion.capacidad}|">0</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi bi-ticket"></i> Reservar entradas</h2>
+
+                    <div sec:authorize="hasRole('USUARIO')">
+                        <form th:if="${disponibles > 0}" th:action="@{/reservas}" method="post">
+                            <input type="hidden" name="funcionId" th:value="${funcion.id}">
+                            <label for="cantidad" class="form-label">Cantidad de entradas</label>
+                            <input type="number" id="cantidad" name="cantidad" class="form-control mb-3"
+                                   min="1" th:max="${disponibles}" value="1" required>
+                            <button type="submit" class="btn btn-warning w-100">Confirmar reserva</button>
+                        </form>
+                        <div th:unless="${disponibles > 0}" class="alert alert-warning mb-0">
+                            Esta función está agotada.
+                        </div>
+                    </div>
+
+                    <div sec:authorize="isAnonymous()">
+                        <p>Para reservar necesita una cuenta.</p>
+                        <a class="btn btn-primary" th:href="@{/login}">Iniciar sesión</a>
+                        <a class="btn btn-outline-primary" th:href="@{/registro}">Registrarse</a>
+                    </div>
+
+                    <div sec:authorize="hasRole('ADMIN')" class="alert alert-info mb-0">
+                        Las reservas se realizan con una cuenta de cliente (rol USUARIO).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/plantilla :: pie}"></th:block>
+</body>
+</html>
